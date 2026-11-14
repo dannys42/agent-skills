@@ -89,7 +89,7 @@ Interface crossing the boundary: `GridSnapshot` (cell values and weights, no vie
 - **Components and interfaces** list only what the rung creates or changes; neighbours appear only to explain a touched edge. Classes are in [diagrams.md](diagrams.md).
 - **Design docs touched** lists every doc the rung changes, so planning and fold-back edit those and no others.
 - **Decisions** hold rung-local choices. One that changes a component, a seam or technology direction is recorded in the design doc that owns it and cited qualified here.
-- **Verification** items carry the command or action, so they drop straight into `Done when`. One is always a regression test that fails without the rung's change.
+- **Verification** items carry the command or action, so they drop straight into `Done when`. One is always a regression test that fails without the rung's change. For each figure or threshold, check that the planned command computes it exactly and prints it at a precision that shows a value just past the threshold, and name each measure for what it counts.
 - **Outcome details** (thresholds, exact output, polish) go on the roadmap's "decide after it runs" list under this rung, not in the brief.
 - **Fold-back** is written now, while the intent is clear, and ticked by the automatic fold-back: every design-doc change the rung should cause if it succeeds, grouped by doc.
 - For rung 1 with more than one build boundary, add a **Build targets** section after Components.

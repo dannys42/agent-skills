@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3
+
+Retro round over nine saved blocks. Small additions to `plan-milestone` and `retrospective.md`; each is judged by a count in the ledger.
+
+- Brief check (milestone planning step 5): the rung's Done when and If no cover every outcome the measure can produce (a tie inside a band, a result that differs by scope), or the rung says any other outcome escalates. Two runs escalated on an outcome no branch covered.
+- Rung brief Verification: each figure or threshold is computable by the planned command and printed at a precision that shows a value just past it; measures are named for what they count. Two runs found an unreadable or inexact figure only at fold-back.
+- Guess clause (step 3): also the range or kind of a value a decision does arithmetic on (probability, raw score, rank key), and that a rung's question is not already answered by data on hand.
+- Escalation review: a "decide after it runs" item can be settled from a read-only look at stored results; an option that runs more says whether code must be built and which decision it can change.
+- Milestone planning step 3: a milestone whose rungs produce verdicts from measured results agrees one shared "Reading results" section (verdict rule, comparison method, what the pipeline drops) before its first verdict rung; briefs cite it. One milestone had five verdicts overturned after close. Owner-approved.
+- Delegated retros: "apply nothing" means nothing to the project, and saving the feedback block to the inbox is the one write allowed (the owner asked why blocks were shown instead of saved: the dispatching brief's "apply nothing" overrode the save rule). `retrospective.md` also names the `metrics` binary's full path, finds a run's `end` line by its run ID (only `start` carries `list`; four blocks reported a missing `end` line that was present), and says a stamp that is not `<name> <x.y.z>` is a legacy line.
+
 ## 1.0.2
 
 One line in `risk-first-roadmap` (Detail by distance): a horizon line ends with its milestone in parentheses, `(M2)`, because the `roadmap` tool ignores a bare `M2` and listed 13 horizon rungs under "Rungs without a milestone". One-run hypothesis; the two tool-side fixes (lint warning, archived rungs keeping their milestone) are collected in the ledger.
