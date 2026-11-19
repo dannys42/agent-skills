@@ -63,8 +63,8 @@ struct MetricsTool: ParsableCommand {
                 numbers = RunSummary.byList(log: events.filter { $0["run"] as? String == target }, repo: repo, linesForSha: { Git.commitLines($0, in: repo) }) { _ in "run \(target)" }["run \(target)"]
             }
             guard let numbers else { CLI.fail("no runs logged for \(target) in \(repo)", code: 1) }
-            let quality = events.filter { ($0["repo"] as? String) == repo && (($0["event"] as? String) ?? "").hasPrefix("quality") }
-            SkillStamp.warnings(log: events.filter { ($0["repo"] as? String) == repo }).forEach { FileHandle.standardError.write(Data(($0 + "\n").utf8)) }
+            let quality = events.filter { $0.isIn(repo: repo) && (($0["event"] as? String) ?? "").hasPrefix("quality") }
+            SkillStamp.warnings(log: events.filter { $0.isIn(repo: repo) }).forEach { FileHandle.standardError.write(Data(($0 + "\n").utf8)) }
             let escapes = Escapes.byRung(repo: repo)
             let byMilestone = Roadmap.locate(in: repo).map { Escapes.byMilestone(escapes, roadmap: $0) } ?? [:]
             var text = RunSummary.render(target: numbers, all: all, quality: quality, escapes: escapes, escapesByMilestone: byMilestone, compare: compare)

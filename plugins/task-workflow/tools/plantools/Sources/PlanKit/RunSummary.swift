@@ -57,7 +57,7 @@ public enum RunSummary {
     /// `linesForSha` gives a commit's insertions plus deletions from git; it replaces any logged `lines` (the skill no longer logs it; an older log's value is
     /// only cross-checked).
     public static func byList(log: [LogEvent], repo: String, linesForSha: (String) -> Int? = { _ in nil }, listForSha: (String) -> String?) -> [String: RungNumbers] {
-        let events = log.filter { $0.string("repo") == repo }
+        let events = log.filter { $0.isIn(repo: repo) }
         var listOfRun: [String: String] = [:]
         for e in events where e.string("event") == "start" {
             if let run = e.string("run"), let list = e.string("list") { listOfRun[run] = (list as NSString).lastPathComponent }

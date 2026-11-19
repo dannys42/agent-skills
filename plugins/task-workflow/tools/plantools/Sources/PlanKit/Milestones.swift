@@ -84,13 +84,14 @@ extension Roadmap {
         return nil
     }
 
-    /// A rung's milestone: its section's `Milestone:` field, else an `(M<id>)` tag on its horizon line.
+    /// A rung's milestone: its section's `Milestone:` field, else an `(M<id>)` tag on its horizon line or on the line of an archived
+    /// rung (`... [done] detail: Completed/... (M<id>)`, which `roadmap archive` writes when it moves the section).
     public func milestone(of rung: LadderRung) -> String? {
         if let m = field("Milestone", of: rung.id) {
             let id = String(m.prefix(while: { $0 != " " && $0 != "(" && $0 != "," }))
             if !id.isEmpty { return id }
         }
-        guard rung.status == "horizon" else { return nil }
+        guard rung.status == "horizon" || rung.text.contains(" detail:") else { return nil }
         var rest = Substring(rung.text)
         while let open = rest.firstIndex(of: "(") {
             let inner = rest[rest.index(after: open)...].prefix(while: { $0 != ")" })

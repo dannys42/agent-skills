@@ -37,7 +37,9 @@ public struct RoadmapArchive {
                 throw Tasklist.EditError.refused("\(rung.id) has no detail section and no detail: pointer")
             }
             if pointed { throw Tasklist.EditError.refused("\(rung.id) already has a detail: pointer and still has a section; check which copy is current") }
-            lines[rung.line - 1] = line + " detail: " + completedPath
+            // The section leaves the roadmap, and the milestone with it: keep it on the ladder line as `(M<n>)`, which `milestone(of:)` reads.
+            let tag = before.milestone(of: rung).map { " (\($0))" } ?? ""
+            lines[rung.line - 1] = line + " detail: " + completedPath + tag
             ranges.append((rung.id, section.line, section.endLine))
             moved.append(rung.id)
         }

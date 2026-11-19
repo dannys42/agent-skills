@@ -72,6 +72,17 @@ struct RunSummaryTests {
     {"run":"X","ts":"2026-10-03T13:00:00Z","event":"start","repo":"/other","list":"Tasklist-L3-Three.md"}
     """)
 
+    @Test func matchesRunsLoggedFromASubfolderOfTheGitRoot() {
+        let log = MetricsLog.events(text: """
+        {"run":"S","ts":"2026-10-04T10:00:00Z","event":"start","repo":"/p/site","list":"Tasklist-L9-Nine.md"}
+        {"run":"S","ts":"2026-10-04T10:30:00Z","event":"batch","repo":"/p","tasks":["T1"],"rounds":0,"agents":[]}
+        {"run":"Y","ts":"2026-10-04T11:00:00Z","event":"start","repo":"/pq","list":"Tasklist-L8-Eight.md"}
+        """)
+        let all = RunSummary.byList(log: log, repo: "/p") { _ in nil }
+        #expect(Set(all.keys) == ["Tasklist-L9-Nine.md"])
+        #expect(all["Tasklist-L9-Nine.md"]!.batches == 1)
+    }
+
     @Test func groupsRunsByListAndResolvesOldRunsThroughTheirCommit() {
         let all = RunSummary.byList(log: Self.log, repo: "/p") { $0 == "bbb" ? "Tasklist-L2-Two.md" : nil }
         #expect(Set(all.keys) == ["Tasklist-L1-One.md", "Tasklist-L2-Two.md", "Tasklist-L3-Three.md"])

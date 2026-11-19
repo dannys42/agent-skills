@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+Retro round over twelve blocks; one sentence in the brief template, judged by a count in the ledger.
+
+- Rung brief Verification: a check that counts or extracts from existing output or a legacy file, or reads a result through a tool option (a slice or filter), is run once at planning on the base with its expected value recorded and scoped to the element it measures; a reading the tool cannot produce becomes a task of the rung. Three rungs escalated or lost a batch on a check that could not match or a tool option that did not exist.
+
 ## 1.0.3
 
 Retro round over nine saved blocks. Small additions to `plan-milestone` and `retrospective.md`; each is judged by a count in the ledger.

@@ -161,6 +161,14 @@ struct RoadmapArchiveTests {
         #expect(third.moved.isEmpty && third.roadmap == second.roadmap)
     }
 
+    @Test func archivedRungKeepsItsMilestoneOnTheLadderLine() throws {
+        let roadmap = "## Milestones\n\n- M1 (First) — outcome [current]\n\n## Ladder\n\n1. L1 — a [done]\n\n## Rungs (detailed)\n\n### L1: A\nMilestone: M1\nBody.\n"
+        let r = try RoadmapArchive.make(roadmap: roadmap, ids: ["L1"], completedPath: path, completed: nil)
+        #expect(r.roadmap.contains("1. L1 — a [done] detail: \(path) (M1)"))
+        let after = Roadmap(text: r.roadmap)
+        #expect(after.milestone(of: after.ladder[0]) == "M1")
+    }
+
     @Test func archivesAChangedRung() throws {
         let roadmap = "## Ladder\n\n1. L1 — a [changed: answered layout, not fonts]\n\n## Rungs (detailed)\n\n### L1: A\nBody.\n"
         let r = try RoadmapArchive.make(roadmap: roadmap, ids: ["L1"], completedPath: path, completed: nil)

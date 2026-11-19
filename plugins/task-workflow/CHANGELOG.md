@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.3
+
+Tool 0.7.3. `tasklist` asks for exactly 0.7.3, which rebuilds the binaries. Two tool fixes from a retro round of twelve blocks; no skill text changed.
+
+- `metrics summary` and `metrics tokens` match a log line when its `repo` is the git root or a folder under it. A project kept in a subfolder of its git root logged the subfolder on some lines and the root on others, so a rung's summary answered "no runs logged" (seven blocks, five milestones). Quality events and stamp warnings use the same match.
+- `roadmap archive` writes the rung's milestone onto the ladder line as `(M<n>)` after the `detail:` pointer, and `milestone(of:)` reads that tag on an archived rung. A milestone whose rungs were all archived looked empty and `roadmap next` routed its close to a re-plan ("M5 has no rungs"). A roadmap archived before this keeps the old behaviour until the tag is added to its done lines by hand.
+
 ## 0.18.2
 
 Tool 0.7.2. `tasklist` asks for exactly 0.7.2, which rebuilds the binaries.

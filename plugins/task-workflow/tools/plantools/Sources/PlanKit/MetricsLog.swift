@@ -3,6 +3,15 @@ import Foundation
 /// One line of the `tasklist-run` metrics log, kept as a plain JSON object.
 public typealias LogEvent = [String: Any]
 
+extension Dictionary where Key == String, Value == Any {
+    /// True when the line's `repo` is `root` or a folder under it. A project kept in a subfolder of its git root logs the subfolder on
+    /// some lines and the root on others, and a summary run from either must see them all.
+    public func isIn(repo root: String) -> Bool {
+        guard let repo = self["repo"] as? String else { return false }
+        return repo == root || repo.hasPrefix(root.hasSuffix("/") ? root : root + "/")
+    }
+}
+
 /// The shared metrics log: `$DANNY_SKILLS_STATE_DIR/task-workflow/metrics.jsonl`, with the state directory defaulting to `~/.local/state/danny-agent-skills`.
 public enum MetricsLog {
     public static var defaultPath: String {
