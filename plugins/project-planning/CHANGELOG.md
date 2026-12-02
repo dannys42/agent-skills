@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- Milestone planning (owner ruling): when the one-concern search finds places that also repeat each other beyond the concern, a shared-code refactor is a separate proposal, not part of the concern's decision.
+- New eval case `cross-cutting-sweep`: the owner proposes a timing-and-logging wrapper for one job; passing means the agent checks the sibling jobs, names a non-fit, keeps job statistics out of the data owner, records a Cross-cutting concerns row with a fitness test, and offers the duplicated job loop as a separate refactor.
+
 ## 1.0.5
 
 Retro round over eighteen blocks (2026-11-19 to 2026-12-02). Two owner-approved changes and several one-line checks, each judged by a count in the ledger.
