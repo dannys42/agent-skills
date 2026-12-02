@@ -176,13 +176,20 @@ public enum TranscriptTokens {
         let done = Set(log.filter { $0.string("event") == "tokens" }.map { "\($0.string("run") ?? "")|\($0.string("batch_ts") ?? "")" })
         let stepsDone = Set(log.filter { $0.string("event") == "step_tokens" }.map { "\($0.string("skill") ?? "")|\($0.string("step_ts") ?? "")" })
         var previous: [String: Date] = [:]
+        // The latest `start`, `batch`, `end` or `step` line of each repo: a run with no `start` line opens its first
+        // window there, not two hours back, which took in every earlier session of the repo.
+        var lastInRepo: [String: Date] = [:]
         var out: [LogEvent] = []
         var skipped = 0
         let cache = Cache()
         for event in log {
             let run = event.string("run") ?? ""
             guard let ts = event.string("ts"), let date = MetricsLog.date(ts) else { continue }
-            switch event.string("event") {
+            let kind = event.string("event") ?? ""
+            let repo = event.string("repo") ?? ""
+            let earlierInRepo = lastInRepo[repo]
+            if ["start", "batch", "end", "step"].contains(kind) { lastInRepo[repo] = max(lastInRepo[repo] ?? date, date) }
+            switch kind {
             case "start":
                 previous[run] = date
             case "step":
@@ -204,7 +211,7 @@ public enum TranscriptTokens {
                 tokens["target"] = event["target"] ?? NSNull()
                 out.append(tokens)
             case "batch":
-                let lo = previous[run] ?? date.addingTimeInterval(-2 * 3600)
+                let lo = previous[run] ?? max(date.addingTimeInterval(-2 * 3600), earlierInRepo.map { min($0, date) } ?? .distantPast)
                 previous[run] = date
                 if done.contains("\(run)|\(ts)") { continue }
                 guard let repo = event.string("repo"), var tokens = window(root: root, repo: repo, lo: lo, hi: date, cache: cache) else {

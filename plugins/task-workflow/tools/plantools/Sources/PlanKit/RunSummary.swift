@@ -13,6 +13,8 @@ public struct RungNumbers {
     public var orchTokens: Int?, cacheBreaks: Int?
     /// Reviewer tokens from the `tokens` events (exact, cache reads left out like the logged `agents` tokens), added for each batch whose logged `agents` carry none.
     public var measuredRevTokens: Int?
+    /// Implementer tokens from the `tokens` events, added for each batch whose logged `agents` carry none.
+    public var measuredImplTokens: Int?
     /// Batches whose logged `lines` differ from the commit's own diff, and committed batches that had a reviewer (`rev` is not `none`) with no reviewer tokens in the log or the `tokens` events.
     public var lineMismatches = 0, silentReviews = 0
     /// Orchestrator tokens of each batch's `tokens` event, in log order, to see whether a long run gets dearer per batch.
@@ -26,7 +28,7 @@ public struct RungNumbers {
     /// Batches with two or more correction rounds, a tier raise or a block.
     public var hardBatches: [String] = []
 
-    public var implTokens: Int { agents.filter { $0.role == "impl" }.reduce(0) { $0 + $1.tokens } }
+    public var implTokens: Int { agents.filter { $0.role == "impl" }.reduce(0) { $0 + $1.tokens } + (measuredImplTokens ?? 0) }
     public var revTokens: Int {
         agents.filter { $0.role == "rev" }.reduce(0) { $0 + $1.tokens } + (measuredRevTokens ?? 0)
     }
@@ -74,7 +76,7 @@ public enum RunSummary {
         for e in events {
             guard let run = e.string("run"), let list = listOfRun[run] else { continue }
             var n = out[list] ?? RungNumbers(list: list)
-            n.runs.insert(run)
+            if e.string("event") == "batch" { n.runs.insert(run) }
             n.lastTS = max(n.lastTS, e.string("ts") ?? "")
             let tasks = e.strings("tasks").joined(separator: ",")
             switch e.string("event") {
@@ -99,7 +101,13 @@ public enum RunSummary {
                 for a in e["agents"] as? [LogEvent] ?? [] {
                     n.agents.append(.init(tasks: tasks, role: a.string("role") ?? "?", tokens: a.int("tokens") ?? 0, tools: a.int("tools") ?? 0))
                 }
-                if e.string("outcome") == "committed", let rev = e.string("rev"), !rev.lowercased().hasPrefix("none"),
+                if !(e["agents"] as? [LogEvent] ?? []).contains(where: { $0.string("role") == "impl" && ($0.int("tokens") ?? 0) > 0 }),
+                   let event = tokensOfBatch["\(run)|\(e.string("ts") ?? "")"] {
+                    let measured = uncachedTotal(event, "impl")
+                    if measured > 0 { n.measuredImplTokens = (n.measuredImplTokens ?? 0) + measured }
+                }
+                // `none` and `orchestrator` both mean no reviewer subagent ran, so there are no reviewer tokens to miss.
+                if e.string("outcome") == "committed", let rev = e.string("rev")?.lowercased(), !rev.hasPrefix("none"), !rev.hasPrefix("orch"),
                    !(e["agents"] as? [LogEvent] ?? []).contains(where: { $0.string("role") == "rev" && ($0.int("tokens") ?? 0) > 0 }) {
                     let measured = tokensOfBatch["\(run)|\(e.string("ts") ?? "")"].map { uncachedTotal($0, "rev") } ?? 0
                     if measured > 0 { n.measuredRevTokens = (n.measuredRevTokens ?? 0) + measured } else { n.silentReviews += 1 }
@@ -202,7 +210,7 @@ public enum RunSummary {
         row("Findings kept") { $0.kept }
         row("Required findings") { $0.required }
         row("Optional findings left") { $0.optLeft }
-        row("Implementer tokens", always: true, { $0.agents.isEmpty ? nil : $0.implTokens }, format: k)
+        row("Implementer tokens", always: true, { $0.agents.isEmpty && $0.measuredImplTokens == nil ? nil : $0.implTokens }, format: k)
         row("Reviewer tokens", { $0.agents.isEmpty && $0.measuredRevTokens == nil ? nil : $0.revTokens }, format: k)
         row("Orchestrator tokens (cache reads included)", { $0.orchTokens }, format: k)
         row("Median tools per agent", { $0.medianTools })

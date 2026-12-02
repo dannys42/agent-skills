@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.4
+
+Tool 0.7.4. `tasklist` asks for exactly 0.7.4, which rebuilds the binaries.
+
+- `metrics summary` takes implementer tokens from the `tokens` events for each batch whose `agents` carry none, as it already did for reviewers. Three milestone retros showed "-" for implementer tokens that the events held.
+- `metrics tokens`: a run with no `start` line opens its first batch's window at the repo's last logged event, not two hours back. One batch of a spike rung took in a whole earlier session (92 orchestrator turns, 7 implementers) and reported 8.8M orchestrator tokens. Events already written keep their old figures.
+- `metrics summary` counts only runs with a batch (a bare `start` line made "3 runs"), and treats `rev: orchestrator` like `none` for the missing-reviewer-tokens line.
+- `tasklist-run`: a `USER` stop the owner answers in the same session does not reset the pause load, so a resume past the threshold pauses before its next batch. Two runs continued after a 9.5 h and a 14 h wait; their next batches cost the most of either run.
+
 ## 0.18.3
 
 Tool 0.7.3. `tasklist` asks for exactly 0.7.3, which rebuilds the binaries. Two tool fixes from a retro round of twelve blocks; no skill text changed.

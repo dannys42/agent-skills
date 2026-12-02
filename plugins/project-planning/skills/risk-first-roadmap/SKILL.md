@@ -81,7 +81,7 @@ The `## Horizon` holds one-line rungs not yet detailed: a current-milestone rung
 
 ## New requests and deferrals
 
-When the owner asks for something new between rungs, do not design it yet. Map it to a milestone, or propose a new one. If it lands in the current milestone, that is a re-plan trigger: list what it needs, class each item, and add the rungs. If it lands in a later milestone, rewrite that milestone's line if needed and park the detail as above; a clock item is flagged to the owner as an order problem. Say in one or two lines where it landed and what it moved.
+When the owner asks for something new between rungs, do not design it yet. Map it to a milestone, or propose a new one. If it lands in the current milestone, that is a re-plan trigger: list what it needs, class each item, and add the rungs, or write it into the `Done when` and brief Scope of the planned rung that will build it (a log line alone is never read). If it lands in a later milestone, rewrite that milestone's line if needed and park the detail as above; a clock item is flagged to the owner as an order problem. Say in one or two lines where it landed and what it moved.
 
 When the owner defers work: set the rung `[deferred: <what it waits on>]`, change its `Milestone:` to the one it now serves (propose one when none fits), rewrite the affected milestone lines, and add one learning-log entry. In the design docs, mark the question or decision `deferred` with its reason, and move what only it would have added to a later milestone's line.
 
@@ -146,7 +146,7 @@ Before the first `roadmap` call in a session, run `~/.cache/danny-agent-skills/b
 
 ## Hand off
 
-A roadmap is not a task list. The next step after a new map is milestone planning for the current milestone: the look-back, the design delta, every rung's brief and the tasklists, on Opus. End with a sentence saying so, then `Next: /rung (Opus: /model opus)`; never a rung or milestone ID on the `Next:` line. In the closing summary every milestone or rung you mention carries its name (`system-design`'s terms.md, "An ID shown to the owner carries its name"). Log it as a `step` event with `skill` `risk-first-roadmap 1.0.4` (other fields in `tasklist-run`'s metrics log).
+A roadmap is not a task list. The next step after a new map is milestone planning for the current milestone: the look-back, the design delta, every rung's brief and the tasklists, on Opus. End with a sentence saying so, then `Next: /rung (Opus: /model opus)`; never a rung or milestone ID on the `Next:` line. In the closing summary every milestone or rung you mention carries its name (`system-design`'s terms.md, "An ID shown to the owner carries its name"). Log it as a `step` event with `skill` `risk-first-roadmap 1.0.5` (other fields in `tasklist-run`'s metrics log).
 
 ## Re-plan
 

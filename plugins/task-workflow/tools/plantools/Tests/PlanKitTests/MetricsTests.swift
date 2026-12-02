@@ -47,6 +47,20 @@ struct TranscriptTokensTests {
         #expect(TranscriptTokens.newEvents(log: log + events, root: root).events.isEmpty)
     }
 
+    @Test func aRunWithNoStartLineOpensItsWindowAtTheRepoLastLoggedEvent() throws {
+        let root = tempDir() + "/projects"
+        let session = root + "/-p/s1"
+        try write([turn("2026-10-01T09:00:00.000Z", "claude-sonnet-5-5", out: 1000, id: "early"),
+                   turn("2026-10-01T10:05:00.000Z", "claude-sonnet-5-5", out: 7, id: "late")].joined(separator: "\n"), to: session + ".jsonl")
+        let log = MetricsLog.events(text: """
+        {"run":"A","ts":"2026-10-01T08:30:00Z","event":"start","repo":"/p"}
+        {"run":"A","ts":"2026-10-01T10:00:00Z","event":"end","repo":"/p"}
+        {"run":"B","ts":"2026-10-01T10:10:00Z","event":"batch","repo":"/p","tasks":["T3"]}
+        """)
+        let t = try #require(TranscriptTokens.newEvents(log: log, root: root).events.first)
+        #expect((t["orch"] as? [String: [String: Int]])?["sonnet"]?["out"] == 7)
+    }
+
     @Test func skipsBatchesWithoutTranscripts() {
         let log = MetricsLog.events(text: #"{"run":"R","ts":"2026-10-01T10:10:00Z","event":"batch","repo":"/nowhere"}"#)
         let (events, skipped) = TranscriptTokens.newEvents(log: log, root: tempDir())
@@ -105,6 +119,20 @@ struct RunSummaryTests {
         #expect(n.lines == 571 && n.lineMismatches == 1 && n.silentReviews == 0 && n.revTokens == 102_010 + 20_000)
         let out = RunSummary.render(target: n, all: all)
         #expect(out.contains("| Lines changed | 571 |") && !out.contains("no reviewer tokens"))
+    }
+
+    @Test func takesImplementerTokensFromTokensEventsAndCountsOnlyRunsWithBatches() {
+        let log = MetricsLog.events(text: """
+        {"run":"A","ts":"2026-10-01T10:00:00Z","event":"start","repo":"/p","list":"Tasklist-L1-One.md"}
+        {"run":"A","ts":"2026-10-01T11:00:00Z","event":"batch","repo":"/p","tasks":["T1"],"rev":"orchestrator","outcome":"committed"}
+        {"run":"A","ts":"2026-10-01T11:01:00Z","event":"tokens","repo":"/p","batch_ts":"2026-10-01T11:00:00Z","orch":{},"rev":{},"impl":{"m":{"cr":900000,"cw":30000,"in":10,"out":2000},"o":{"cr":5,"cw":1000,"in":0,"out":0}}}
+        {"run":"Z","ts":"2026-10-02T10:00:00Z","event":"start","repo":"/p","list":"Tasklist-L1-One.md"}
+        """)
+        let all = RunSummary.byList(log: log, repo: "/p") { _ in nil }
+        let n = all["Tasklist-L1-One.md"]!
+        #expect(n.implTokens == 33_010 && n.silentReviews == 0 && n.runs.count == 1)
+        let out = RunSummary.render(target: n, all: all)
+        #expect(out.contains("| Implementer tokens | 33k |") && out.contains("(1 run)"))
     }
 
     @Test func aBatchWithNoReviewerIsNotAReviewedBatchWithoutTokens() {

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.5
+
+Retro round over eighteen blocks (2026-11-19 to 2026-12-02). Two owner-approved changes and several one-line checks, each judged by a count in the ledger.
+
+- Automatic fold-back (owner-approved): a reviewable-surface difference that only adds to or reshapes a `working` item (an added member or conformance, static or instance, visibility, a generic parameter), with nothing settled or no other rung depending on it, amends the design row with an "As built (doc follows code)" line instead of escalating. Renames, removals and `settled` items still escalate, and the milestone close re-read checks every such line. Across seven rungs most escalated differences were of this kind. Briefs list a public surface as its shape and the questions the rung decides; exact signatures only where a consumer outside the module depends on them.
+- Automatic fold-back step 4 also covers the Overview, open questions the rung answered, component, surface and build-target rows and diagram marks, names the diff added or renamed in `Taxonomy.md`, and work an "As built" line leaves to a later rung (written into that rung's brief). It reads the tasklist's `## Review notes`; a note that the code and a design row differ is a difference. Six milestone close re-reads fixed these by hand after fold-backs that reported no drift.
+- Milestone close: the re-read's commit names, for each fix, the fold-back bullet that should have caught it; step 2 also offers the Tier 2 review when `Status.md` shows one due or an accepted proposal waits on it (`Close: review <answer>`).
+- Milestone planning: every exit criterion maps to the Done when that proves it in full, or to a named close check; each check names the surface that shows it and a rung that builds it; the first real call uses the exact mode the Done when uses (transport, login, account state); a settled rule a task must satisfy is quoted in its `Done when` with its ID, never paraphrased; a ruling or note for a later rung goes into that rung's brief.
+- Cross-cutting concerns (owner-approved, optional): `overview-template.md` gains a Cross-cutting concerns table (concern, mechanism, producer, consumers, fitness test), written when a decision first places one. The decision searches for that concern only; the look-back and the Tier 2 review check the code against each row.
+- `rung-brief-template.md`: a rung that must match an existing page or screen cites the old source for each visual property and checks a shared-layout change on every page that uses it. `risk-first-roadmap`: an owner request for the current milestone can go into the planned rung that builds it. `retrospective.md`: the close's own `step` event is written after the retro, so its absence is not a gap.
+
 ## 1.0.4
 
 Retro round over twelve blocks; one sentence in the brief template, judged by a count in the ledger.
